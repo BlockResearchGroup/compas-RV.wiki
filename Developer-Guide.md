@@ -40,8 +40,56 @@ python -m pip install -e ".[dev]"
 ```
 
 > [!Warning]  
-> This environment is independent of Rhino. It does not replace the steps described in the next section. it is useful for working in parallel with VS Code, and for making "editable installs" as described later.
+> This environment is independent of Rhino. It does not replace the steps described in the next section. it is useful for working in parallel with VS Code outside of Rhino, and for making "editable installs" as described later.
 
+***
 
+# 3. Rhino Setup
+
+The Rhino commands of COMPAS RhinoVAULT define their requirements at the top of each command script using the Rhino "requirements comment" syntax (`# r: ...`). If these requirements are not already available in Rhino, they will be installed automatically in an environment called `rhinovault`.
+
+```
+#! python3
+# venv: rhinovault
+# r: compas>=2.5, compas_rui>=0.3.1, compas_session>=0.4.1, compas_tna>=0.5
+```
+
+If you want to modify a command in a way that requires additional packages, or different versions of packages, you should make the corresponding changes in those comments.
+
+## Editable Installs
+
+Note that you can manually overwrite the command requirements with editable installs from local source, using `pip` with as a `--target` the Rhino `rhinovault` environment. Do this for `compas_rv` and any other packages that you want to modify and use locally.
+
+Rhino automatically adds a unique suffix to the name of "site-envs". Here it is `WCnHZgZr` resulting in `rhinovault-WCnHZgZr` instead of just `rhinovault`. This suffix might be different on your machine. Navigate to `C:\Users\yourusername\.rhinocode\py39-rh8\site-envs` to find the path to this Rhino environment. 
+
+Navigate to the folder of the local repository:
+```
+cd compas-RV
+```
+
+Upgrade pip:
+```
+C:\Users\yourusername\.rhinocode\py39-rh8\python -m pip install --upgrade pip
+```
+
+Install package to the Rhino's rhinovault environment:
+```
+C:\Users\leeju\.rhinocode\py39-rh8\python -m pip install -e ".[dev]" --target C:\Users\leeju\.rhinocode\py39-rh8\site-envs\rhinovault-WCnHZgZr --upgrade --no-deps
+```
+
+> [!Note]  
+> For Mac, the path names and forward/back slashes may need to be adjusted accordingly.
+
+***
+
+# 4. Working with Rhino project files (*.rhproj)
+
+The plugin project is defined in `plugin/RhinoVAULT.rhproj`. This is a JSON file with a special extension (`*.rhproj`) containing all project settings. The contents of the file can be modified using Rhino Script Editor.
+
+To open the editor, type `ScriptEditor` in the Rhino command line. Then open the project with File > Open Project.
+
+![RV_project](https://github.com/user-attachments/assets/c4d1a744-e5cc-44e8-b2a2-6a1297f1d7cb)
+
+You can add new commands, embed libraries, or add shared resources. Whenever you make changes, the project has to be rebuilt, and you have to restart Rhino before the changes have effect.
 
 
