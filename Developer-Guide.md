@@ -29,11 +29,12 @@ Note that the functionalities of compas_rv is not meaningful outside the context
 
 Create a development environment, and install all "dev" requirements.
 
-`
-conda create -n rv-dev python=3.9 -y
-conda activate rv-dev
-cd compas-RV
-python -m pip install -e ".[dev]"
-`
+.. code-block:: python
+
+> > conda create -n rv-dev python=3.9 -y
+> > conda activate rv-dev
+> > cd compas-RV
+> > python -m pip install -e ".[dev]"
+
 
 
