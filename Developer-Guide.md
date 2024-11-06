@@ -74,7 +74,7 @@ Upgrade pip (you only have to do this once):
 
 Install package to the Rhino's rhinovault environment:
 ```
-python -m pip install . --target %USERPROFILE%\.rhinocode\py39-rh8\site-envs\rhinovault-WCnHZgZr --upgrade --no-deps
+python -m pip install . --upgrade --no-deps --target %USERPROFILE%\.rhinocode\py39-rh8\site-envs\rhinovault-WCnHZgZr
 ```
 Note that you can use the `python` executable of your `conda` environment `rv-dev` instead of the executable of Rhino, as long as you use the correct target (and have `python3.9` in `rv-dev` as well).
 
