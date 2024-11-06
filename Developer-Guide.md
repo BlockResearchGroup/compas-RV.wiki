@@ -60,7 +60,7 @@ If you want to modify a command in a way that requires additional packages, or d
 
 Note that you can manually overwrite the command requirements with editable installs from local source, using `pip` with as a `--target` the Rhino `rhinovault` environment. Do this for for any package that you want to modify and use locally.
 
-Rhino automatically adds a unique suffix to the name of "site-envs". Here it is `WCnHZgZr` resulting in `rhinovault-WCnHZgZr` instead of just `rhinovault`. This suffix might be different on your machine. Navigate to `C:\Users\yourusername\.rhinocode\py39-rh8\site-envs` to find the path to this Rhino environment. 
+Rhino automatically adds a unique suffix to the name of "site-envs". Here it is `WCnHZgZr` resulting in `rhinovault-WCnHZgZr` instead of just `rhinovault`. This suffix might be different on your machine. Navigate to `%USERPROFILE%\.rhinocode\py39-rh8\site-envs` to find the path to this Rhino environment. 
 
 Navigate to the folder of the local repository (e.g. `compas`):
 ```
@@ -69,12 +69,12 @@ cd compas
 
 Upgrade pip (you only have to do this once):
 ```
-C:\Users\yourusername\.rhinocode\py39-rh8\python -m pip install --upgrade pip
+%USERPROFILE%\.rhinocode\py39-rh8\python -m pip install --upgrade pip
 ```
 
 Install package to the Rhino's rhinovault environment:
 ```
-python -m pip install . --target C:\Users\leeju\.rhinocode\py39-rh8\site-envs\rhinovault-WCnHZgZr --upgrade --no-deps
+python -m pip install . --target %USERPROFILE%\.rhinocode\py39-rh8\site-envs\rhinovault-WCnHZgZr --upgrade --no-deps
 ```
 Note that you can use the `python` executable of your `conda` environment `rv-dev` instead of the executable of Rhino, as long as you use the correct target (and have `python3.9` in `rv-dev` as well).
 
