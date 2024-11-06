@@ -11,5 +11,4 @@ This guide contains instructions to help you get started with the development of
 # COMPAS RhinoVAULT Repository
 Clone the repository of COMPAS RhinoVAULT using Git or a Git GUI.
 
-.. code-block::
-git clone https://github.com/BlockResearchGroup/compas-RV.git
+`git clone https://github.com/BlockResearchGroup/compas-RV.git`
