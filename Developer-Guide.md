@@ -92,4 +92,10 @@ To open the editor, type `ScriptEditor` in the Rhino command line. Then open the
 
 You can add new commands, embed libraries, or add shared resources. Whenever you make changes, the project has to be rebuilt, and you have to restart Rhino before the changes have effect.
 
+![RV_publish-project](https://github.com/user-attachments/assets/63463198-d0d7-4800-ac65-3caae4a8906b)
+
+Detailed information about Rhino Plugin Projects can be found [`here`](https://developer.rhino3d.com/guides/scripting/projects-create).
+
+
+
 
