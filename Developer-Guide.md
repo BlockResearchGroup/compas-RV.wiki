@@ -104,5 +104,3 @@ Detailed information about Rhino Plugin Projects can be found [here](https://dev
 The items listed under `Commands` in the project browser are command names and provide only "views" of the corresponding source code. These views cannot be modified directly. In order to modify the actual commands, you will need to open each of the individual scripts, or the `plugin` folder. 
 
 You can modify the scripts directly using the Script Editor in Rhino, or use VS Code outside of Rhino. Any saves made outside of Rhino will be updated instantly in the Script Editor.
-
-![RV_project-folder-views](https://github.com/user-attachments/assets/8f17c90c-128b-4fd1-9ab9-d55c054b134e)
